@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">◉</div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Pre-token protocols, ranked by what a launch would be worth — priced from the snapshot itself.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Views">
+  <button class="tab active" data-view="board" role="tab" aria-selected="true">Board</button>
+  <button class="tab" data-view="live" role="tab" aria-selected="false">Live tokens</button>
+  <button class="tab" data-view="model" role="tab" aria-selected="false">Model &amp; method</button>
+</nav>
+
+<section class="stats" id="stats" aria-label="Headline figures"></section>
+
+<section class="toolbar" id="toolbar">
+  <label class="field">Search
+    <input id="q" type="search" placeholder="Protocol, slug or category…" autocomplete="off">
+  </label>
+  <label class="field">Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label class="field">Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="field">Sort by
+    <select id="sort">
+      <option value="value">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age (oldest first)</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count" aria-live="polite"></span>
+</section>
+
+<main class="layout">
+  <div class="board-wrap">
+    <section id="view-board" class="view">
+      <table class="board" id="board">
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Implied value</th><th class="num">× multiple</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="hint">Click a row for the detail view — model breakdown, comparables and the farm plan.</p>
+    </section>
+    <section id="view-live" class="view" hidden>
+      <p class="lede">These protocols already have a token that trades. The board shows the market's own value for them — never a model's — so the radar never confuses a launch to come with one that already happened.</p>
+      <table class="board" id="live-table">
+        <thead><tr>
+          <th>Protocol</th><th>Category</th><th class="num">TVL</th>
+          <th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d</th>
+        </tr></thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </section>
+    <section id="view-model" class="view" hidden>
+      <div class="method" id="method"></div>
+      <h2>Calibration — live comparables by category</h2>
+      <p class="lede">Each multiple is the median market-cap / TVL of the live-token protocols in that category, taken from this snapshot. Categories with fewer than 3 live comparables fall back to the snapshot-wide median.</p>
+      <table class="board compact" id="cal-table">
+        <thead><tr><th>Category</th><th class="num">Live comparables</th><th class="num">Multiple</th></tr></thead>
+        <tbody id="cal-rows"></tbody>
+      </table>
+    </section>
+  </div>
+  <aside class="detail" id="detail" aria-label="Protocol detail">
+    <div class="detail-empty" id="detail-empty">
+      <h2>Detail view</h2>
+      <p>Select a protocol on the board to see its implied value broken down, the live comparables in its category, and the six steps to farm it.</p>
+    </div>
+    <div id="detail-body" hidden></div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p><strong>What this is.</strong> A launch radar, not a prediction. Every protocol here <em>records</em> no token in DefiLlama's snapshot — that is not proof it has none. Implied value is this entry's claim, worked out from the snapshot's own figures; it says what a token would be worth if the protocol's record stayed as it is, never whether or when one is issued.</p>
+  <p class="src" id="source"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
